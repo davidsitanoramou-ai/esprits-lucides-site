@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esprits-Lucides · Comprendre les autres, mieux se comprendre soi-même</title>
+<meta name="description" content="Guides et livres Esprits-Lucides : psychologie, relations et développement personnel. Comprendre les autres, mieux se comprendre soi-même.">
+<meta property="og:title" content="Esprits-Lucides">
+<meta property="og:description" content="Guides pratiques pour penser clair, agir juste et devenir la meilleure version de toi-même.">
+<meta property="og:image" content="img/couverture.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F5EBE0;--creme2:#FBF5EE;--sable:#E8D9C6;--terra:#D4704A;--terra2:#B95A37;--encre:#2B2421;--gris:#6E625B;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--encre);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.script{font-family:Pacifico,cursive;font-weight:400}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.accent{color:var(--terra)}
+/* barre */
+header{position:sticky;top:0;z-index:10;background:rgba(245,235,224,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sable)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand img{width:36px;height:36px;border-radius:50%}
+.links{display:flex;gap:22px;font-weight:800;font-size:15px}
+.links a{text-decoration:none}
+.links a:hover{color:var(--terra)}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:800;border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--terra2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+.btn.ghost:hover{background:var(--encre);color:#fff}
+/* accueil */
+.hero{padding-top:72px;padding-bottom:56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 18px}
+.hero p{font-size:19px;color:var(--gris);max-width:520px;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .book{justify-self:center;max-width:320px;border-radius:14px;box-shadow:0 30px 60px -20px rgba(43,36,33,.35);transform:rotate(2deg)}
+section{padding:72px 0}
+.titre{text-align:center;max-width:640px;margin:0 auto 44px}
+.titre h2{font-size:clamp(30px,4.5vw,44px);margin-top:10px}
+.titre p{color:var(--gris);margin-top:12px}
+/* guide vedette */
+.vedette{background:var(--creme2);border-radius:28px;padding:40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.vedette img{border-radius:12px;box-shadow:0 20px 40px -18px rgba(43,36,33,.35)}
+.vedette h3{font-size:34px;margin:8px 0 12px}
+.badge{display:inline-block;background:var(--terra);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+ul.check{list-style:none;margin:18px 0 24px}
+ul.check li{padding-left:30px;position:relative;margin:8px 0}
+ul.check li:before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:5px;border:2px solid var(--terra)}
+ul.check li:after{content:"";position:absolute;left:6px;top:8px;width:5px;height:9px;border:solid var(--terra);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.prix{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.prix b{font-family:Fraunces,serif;font-size:40px}
+.prix span{color:var(--gris);font-size:15px}
+.semaines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.sem{background:var(--creme);border-radius:var(--r);padding:22px}
+.sem .kicker{font-size:12px}
+.sem h4{font-family:Fraunces,serif;font-size:21px;margin:6px 0 8px}
+.sem p{font-size:15px;color:var(--gris)}
+.apercus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.apercus img{border-radius:12px;box-shadow:0 12px 30px -16px rgba(43,36,33,.4)}
+/* bibliothèque */
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.livre{background:var(--creme2);border-radius:var(--r);padding:18px;display:flex;flex-direction:column}
+.livre .cov{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--sable);display:flex;align-items:center;justify-content:center;text-align:center}
+.livre .cov img{width:100%;height:100%;object-fit:cover}
+.livre h4{font-family:Fraunces,serif;font-size:20px;margin:14px 0 4px}
+.livre p{font-size:14px;color:var(--gris);flex:1}
+.livre .bas{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.livre .bas b{font-family:Fraunces,serif;font-size:22px}
+.livre.bientot .cov{padding:20px;flex-direction:column;gap:8px;color:var(--gris);font-weight:800}
+.livre.bientot .cov .script{font-size:24px;color:var(--encre)}
+.petit{padding:10px 18px;font-size:14px}
+/* abonnement */
+.abo{background:var(--encre);color:var(--creme);border-radius:28px;padding:56px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.abo h2{font-size:clamp(30px,4.5vw,44px);margin:10px 0 14px}
+.abo p{color:#CDBFB2}
+.abo ul.check li:before{border-color:var(--terra)}
+.carte{background:var(--creme);color:var(--encre);border-radius:22px;padding:30px;text-align:center}
+.carte .prix{justify-content:center}
+.carte small{display:block;color:var(--gris);margin-top:12px;font-size:13px}
+/* à propos */
+.apropos{display:grid;grid-template-columns:.6fr 1.4fr;gap:44px;align-items:center}
+.apropos img{border-radius:50%;max-width:240px;justify-self:center}
+.apropos h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.apropos p{color:var(--gris);margin-bottom:12px}
+.reseaux{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.reseaux a{text-decoration:none;background:var(--creme2);border:1px solid var(--sable);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.reseaux a:hover{border-color:var(--terra);color:var(--terra)}
+/* faq */
+details{background:var(--creme2);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--terra);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--gris);margin-top:10px}
+.faq{max-width:760px;margin:0 auto}
+footer{background:var(--encre);color:#CDBFB2;padding:48px 0 36px;margin-top:40px;font-size:14px}
+footer .script{color:var(--creme);font-size:28px}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer em{font-family:Fraunces,serif;color:var(--creme);font-style:italic;font-size:17px}
+footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font-size:13px}
+#toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--encre);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;transition:.3s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media (max-width:820px){
+  .links{display:none}
+  .hero,.vedette,.abo,.apropos{grid-template-columns:1fr}
+  .hero{padding-top:32px;text-align:left}
+  .hero .book{max-width:190px;order:-1}
+  .vedette,.abo{padding:26px}
+  .vedette img{max-width:260px;margin:0 auto}
+  .semaines,.grille{grid-template-columns:1fr}
+  .apercus{grid-template-columns:repeat(3,1fr);gap:10px}
+  section{padding:52px 0}
+  .apropos img{max-width:160px}
+  .livre .cov{max-width:230px;margin:0 auto;width:100%}
+  .livre.bientot .cov{aspect-ratio:auto;min-height:130px;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#"><img src="img/logo.png" alt=""><span class="script">Esprits-Lucides</span></a>
+  <nav class="links"><a href="#guide">Le guide</a><a href="#bibliotheque">Bibliothèque</a><a href="#abonnement">Abonnement</a><a href="#apropos">À propos</a></nav>
+  <a class="btn petit" href="#guide">Commencer</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Psychologie · Relations · Développement personnel</div>
+    <h1>Comprendre les autres. <span class="accent">Mieux te comprendre toi-même.</span></h1>
+    <p>Des guides pratiques, simples et concrets, pour penser clair, agir juste et ne plus subir les mêmes situations.</p>
+    <div class="cta"><a class="btn" href="#guide">Découvrir le guide 21 jours</a><a class="btn ghost" href="#abonnement">Voir l'abonnement</a></div>
+  </div>
+  <img class="book" src="img/couverture.jpg" alt="Couverture du guide Réveille l'esprit lucide qui dort en toi">
+</div>
+
+<section id="guide"><div class="wrap">
+  <div class="titre"><div class="kicker">Le guide phare</div><h2>21 jours pour <span class="accent">réveiller ton esprit lucide</span></h2><p>Pas un livre à lire d'une traite : un programme à vivre, un jour après l'autre.</p></div>
+  <div class="vedette">
+    <img src="img/couverture.jpg" alt="Réveille l'esprit lucide qui dort en toi">
+    <div>
+      <span class="badge">Guide pratique · 21 jours · PDF</span>
+      <h3>Réveille l'esprit lucide <span class="accent">qui dort en toi</span></h3>
+      <p>Chaque jour : une leçon courte, une action concrète et une question pour le soir. 15 minutes par jour suffisent.</p>
+      <ul class="check">
+        <li>21 leçons + 21 exercices pratiques</li>
+        <li>Une page d'engagement et un tracker des 21 jours</li>
+        <li>117 pages, à lire sur téléphone ou à imprimer</li>
+        <li>Téléchargement immédiat après l'achat</li>
+      </ul>
+      <div class="prix"><b>9,90 €</b><span>paiement unique · accès à vie</span></div>
+      <button class="btn" data-achat="guide21">Acheter le guide</button>
+    </div>
+  </div>
+  <div class="semaines">
+    <div class="sem"><div class="kicker">Semaine 1</div><h4>Te comprendre</h4><p>Sortir du pilote automatique, écouter tes émotions, repérer les schémas qui se répètent.</p></div>
+    <div class="sem"><div class="kicker">Semaine 2</div><h4>Comprendre les autres</h4><p>Les codes invisibles, ce que les gens ne disent pas, repérer les personnes toxiques.</p></div>
+    <div class="sem"><div class="kicker">Semaine 3</div><h4>Devenir ta meilleure version</h4><p>Poser tes limites, dire non sans te justifier, construire la confiance en toi.</p></div>
+  </div>
+  <div class="apercus">
+    <img src="img/apercu1.jpg" alt="Aperçu : le programme des 21 jours" loading="lazy">
+    <img src="img/apercu2.jpg" alt="Aperçu : la leçon du jour 1" loading="lazy">
+    <img src="img/apercu3.jpg" alt="Aperçu : le tracker des 21 jours" loading="lazy">
+  </div>
+</div></section>
+
+<section id="bibliotheque"><div class="wrap">
+  <div class="titre"><div class="kicker">La bibliothèque</div><h2>Tous les guides <span class="accent">Esprits-Lucides</span></h2><p>De nouveaux livres et guides arrivent régulièrement.</p></div>
+  <div class="grille">
+    <div class="livre">
+      <div class="cov"><img src="img/couverture.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"></div>
+      <h4>Réveille l'esprit lucide qui dort en toi</h4>
+      <p>Le programme de 21 jours pour penser clair et agir juste.</p>
+      <div class="bas"><b>9,90 €</b><button class="btn petit" data-achat="guide21">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_fauxamis.jpg" alt="Les vrais amis, les faux amis" loading="lazy"></div>
+      <h4>Les vrais amis, les faux amis</h4>
+      <p>Reconnaître qui est vraiment de ton côté et protéger ce que tu confies.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="fauxamis">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_limites.jpg" alt="Dire non sans culpabiliser" loading="lazy"></div>
+      <h4>Dire non sans culpabiliser</h4>
+      <p>Poser tes limites avec calme et te faire respecter.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="limites">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_manip.jpg" alt="Ne plus te laisser manipuler" loading="lazy"></div>
+      <h4>Ne plus te laisser manipuler</h4>
+      <p>Repérer la culpabilisation, le gaslighting et le chaud-froid, et y répondre.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="manip">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_confiance.jpg" alt="La confiance tranquille" loading="lazy"></div>
+      <h4>La confiance tranquille</h4>
+      <p>Arrêter d'avoir peur du regard des autres et te sentir à ta place.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="confiance">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_lire.jpg" alt="Lire les gens" loading="lazy"></div>
+      <h4>Lire les gens</h4>
+      <p>Comprendre ce que les autres pensent et ressentent, même sans le dire.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="lire">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_silence.jpg" alt="Le pouvoir du silence" loading="lazy"></div>
+      <h4>Le pouvoir du silence</h4>
+      <p>Parler moins, observer plus, et gagner en impact.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="silence">Acheter</button></div>
+    </div>
+    <div class="livre">
+      <div class="cov"><img src="img/cov_codes.jpg" alt="Les codes invisibles de la société" loading="lazy"></div>
+      <h4>Les codes invisibles de la société</h4>
+      <p>Les règles que personne n'explique, enfin dévoilées.</p>
+      <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="codes">Acheter</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="abonnement"><div class="wrap">
+  <div class="abo">
+    <div>
+      <div class="kicker">Le Cercle Lucide</div>
+      <h2>Tous les guides, <span class="accent">un seul abonnement</span></h2>
+      <p>Pour celles et ceux qui veulent continuer à grandir après les 21 jours.</p>
+      <ul class="check">
+        <li>Accès à tous les guides et livres Esprits-Lucides</li>
+        <li>Chaque nouveau guide dès sa sortie</li>
+        <li>Résiliable à tout moment, en un clic</li>
+      </ul>
+    </div>
+    <div class="carte">
+      <div class="kicker">Abonnement mensuel</div>
+      <div class="prix" style="margin-top:10px"><b>4,90 €</b><span>/ mois</span></div>
+      <button class="btn" data-achat="abonnement">Rejoindre le Cercle</button>
+      <small>Sans engagement. Paiement sécurisé.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="apropos"><div class="wrap apropos">
+  <img src="img/logo.png" alt="Logo Esprits-Lucides">
+  <div>
+    <div class="kicker">À propos</div>
+    <h2>Esprits-Lucides, <span class="accent">c'est quoi ?</span></h2>
+    <p>Sur nos réseaux, on explique en une minute pourquoi les gens agissent comme ils agissent. Nos guides vont plus loin : ils t'accompagnent pas à pas pour transformer ces idées en changements concrets.</p>
+    <p>Pas de grandes théories, pas de jargon : des leçons courtes, des exercices simples, et l'envie d'avancer.</p>
+    <div class="reseaux">
+      <a href="https://www.tiktok.com/@espritslucides4" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/espritslucides_" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@espritslucides" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/search/top?q=Esprits-Lucides" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="titre"><div class="kicker">Questions fréquentes</div><h2>Tu te demandes…</h2></div>
+  <div class="faq">
+    <details><summary>Comment je reçois le guide ?</summary><p>Juste après le paiement, tu reçois un lien de téléchargement par e-mail. Le guide est un PDF que tu peux lire sur ton téléphone, ta tablette ou ton ordinateur, ou imprimer.</p></details>
+    <details><summary>Comment je peux payer ?</summary><p>Le paiement se fait sur une page sécurisée. Les moyens de paiement acceptés sont affichés au moment de l'achat.</p></details>
+    <details><summary>Je peux arrêter l'abonnement quand je veux ?</summary><p>Oui. L'abonnement est sans engagement : tu l'arrêtes en un clic, et tu gardes l'accès jusqu'à la fin du mois payé.</p></details>
+    <details><summary>Le guide remplace-t-il un professionnel ?</summary><p>Non. C'est un outil de développement personnel. Si tu traverses une période difficile, n'hésite pas à consulter un médecin ou un psychologue.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="script">Esprits-Lucides</div><em>Comprendre les autres. Mieux se comprendre soi-même.</em></div>
+    <div><a href="#guide">Le guide</a> · <a href="#bibliotheque">Bibliothèque</a> · <a href="#abonnement">Abonnement</a> · <a href="#faq">FAQ</a></div>
+  </div>
+  <div class="legal">© <span id="an"></span> Esprits-Lucides. Tous droits réservés. Reproduction et partage des guides interdits sans autorisation.</div>
+</div></footer>
+
+<div id="toast"></div>
+<script>
+// Liens de paiement : à remplir quand la plateforme de vente est choisie.
+const LIENS = { guide21: "", abonnement: "", fauxamis: "", limites: "", manip: "", confiance: "", lire: "", silence: "", codes: "" };
+document.getElementById('an').textContent = new Date().getFullYear();
+const toast = document.getElementById('toast');
+document.querySelectorAll('[data-achat]').forEach(b => b.addEventListener('click', () => {
+  const url = LIENS[b.dataset.achat];
+  if (url) { window.location.href = url; return; }
+  toast.textContent = "Le paiement ouvre très bientôt. Reviens dans quelques jours !";
+  toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 3200);
+}));
+</script>
+</body>
+</html>
