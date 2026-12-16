@@ -150,10 +150,39 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
 @media (max-width:760px){.b3d.heros{order:-1}.b3d.heros .livre3d{width:130px}}
 @media (prefers-reduced-motion:reduce){.livre3d,.ombre,.livre3d .couv{animation:none}}
 @media (max-width:760px){.grille .livre3d{width:62%}.livre3d .couv{transform:rotateY(-30deg)}@keyframes ouvre{0%,100%{transform:rotateY(-26deg)}50%{transform:rotateY(-38deg)}}.ombre{margin-top:24px}}
+
+/* feuilletage à l'arrivée */
+.livre3d .vole{opacity:0;transform:translateZ(-1px) rotateY(-20deg);border-radius:0 5px 5px 0;background:
+ linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%),
+ repeating-linear-gradient(180deg,transparent 0 13px,rgba(43,36,33,.13) 13px 15px) 18% 16%/70% 62% no-repeat,#fffdf8;
+ box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.b3d .livre3d.feuillette .couv{animation:couvOuvre 3s cubic-bezier(.6,.05,.3,1) both!important;animation-delay:0s!important}
+.livre3d.feuillette .vole{animation:feuillet 3s cubic-bezier(.5,0,.3,1) both}
+.livre3d.feuillette .v2{animation-delay:.1s}.livre3d.feuillette .v3{animation-delay:.2s}.livre3d.feuillette .v4{animation-delay:.3s}
+.livre3d.feuillette .v5{animation-delay:.4s}.livre3d.feuillette .v6{animation-delay:.5s}.livre3d.feuillette .v7{animation-delay:.6s}
+@keyframes couvOuvre{0%{transform:rotateY(-44deg)}16%{transform:rotateY(-168deg)}74%{transform:rotateY(-168deg)}100%{transform:rotateY(-44deg)}}
+@keyframes feuillet{0%,8%{opacity:0;transform:translateZ(-1px) rotateY(-20deg)}14%{opacity:1;transform:translateZ(-1px) rotateY(-20deg)}
+ 34%{opacity:1;transform:translateZ(0) rotateY(-166deg)}62%{opacity:1;transform:translateZ(0) rotateY(-166deg)}86%{opacity:1;transform:translateZ(-1px) rotateY(-22deg)}100%{opacity:0;transform:translateZ(-1px) rotateY(-20deg)}}
+/* survol : le livre s'entrouvre davantage */
+@media (hover:hover){.livre:hover .livre3d .couv,.b3d:hover .livre3d .couv{transform:rotateY(-70deg);animation-play-state:paused}
+.livre{transition:transform .35s,box-shadow .35s}.livre:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(43,36,33,.35)}}
+/* finitions */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),#E2A93B);z-index:50}
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 10px 30px -18px rgba(43,36,33,.35)}
+.hero{position:relative}
+.b3d.heros{position:relative}
+.b3d.heros:before{content:"";position:absolute;inset:-10% -20%;background:radial-gradient(closest-side,rgba(212,112,74,.28),transparent 70%);filter:blur(10px);z-index:-1;animation:halo 6s ease-in-out infinite}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:.6}}
+.atouts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:800;font-size:14px;color:var(--gris)}
+.atouts span:before{content:"✦";color:var(--terra);margin-right:8px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.livre3d.feuillette .couv,.livre3d.feuillette .vole{animation:none!important}}
 </style>
 </head>
 <body>
 
+<div id="progress"></div>
 <header><div class="wrap nav">
   <a class="brand" href="#"><img src="img/logo.png" alt=""><span class="script">Esprits-Lucides</span></a>
   <nav class="links"><a href="#guide">Le guide</a><a href="#bibliotheque">Bibliothèque</a><a href="#abonnement">Abonnement</a><a href="#apropos">À propos</a></nav>
@@ -167,14 +196,15 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
     <h1>Comprendre les autres. <span class="accent">Mieux te comprendre toi-même.</span></h1>
     <p>Des guides pratiques, simples et concrets, pour penser clair, agir juste et ne plus subir les mêmes situations.</p>
     <div class="cta"><a class="btn" href="#guide">Découvrir le guide 21 jours</a><a class="btn ghost" href="#abonnement">Voir l'abonnement</a></div>
+    <div class="atouts"><span>8 guides pratiques</span><span>Lecture sur téléphone</span><span>Exercices concrets</span></div>
   </div>
-  <div class="b3d heros"><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Couverture du guide Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div>
+  <div class="b3d heros"><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Couverture du guide Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div>
 </div>
 
 <section id="guide"><div class="wrap">
   <div class="titre"><div class="kicker">Le guide phare</div><h2>21 jours pour <span class="accent">réveiller ton esprit lucide</span></h2><p>Pas un livre à lire d'une traite : un programme à vivre, un jour après l'autre.</p></div>
   <div class="vedette">
-    <div class="b3d vede"><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div>
+    <div class="b3d vede"><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div>
     <div>
       <span class="badge">Guide pratique · 21 jours · PDF</span>
       <h3>Réveille l'esprit lucide <span class="accent">qui dort en toi</span></h3>
@@ -205,49 +235,49 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
   <div class="titre"><div class="kicker">La bibliothèque</div><h2>Tous les guides <span class="accent">Esprits-Lucides</span></h2><p>De nouveaux livres et guides arrivent régulièrement.</p></div>
   <div class="grille">
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#C65D3B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_eveil.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Réveille l'esprit lucide qui dort en toi</h4>
       <p>Le programme de 21 jours pour penser clair et agir juste.</p>
       <div class="bas"><b>9,90 €</b><button class="btn petit" data-achat="guide21">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#1F5F5B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_fauxamis.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_fauxamis.jpg" alt="Les vrais amis, les faux amis" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#1F5F5B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_fauxamis.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_fauxamis.jpg" alt="Les vrais amis, les faux amis" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Les vrais amis, les faux amis</h4>
       <p>Reconnaître qui est vraiment de ton côté et protéger ce que tu confies.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="fauxamis">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#6B3A5B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_limites.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_limites.jpg" alt="Dire non sans culpabiliser" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#6B3A5B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_limites.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_limites.jpg" alt="Dire non sans culpabiliser" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Dire non sans culpabiliser</h4>
       <p>Poser tes limites avec calme et te faire respecter.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="limites">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#2B2421"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_manip.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_manip.jpg" alt="Ne plus te laisser manipuler" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#2B2421"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_manip.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_manip.jpg" alt="Ne plus te laisser manipuler" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Ne plus te laisser manipuler</h4>
       <p>Repérer la culpabilisation, le gaslighting et le chaud-froid, et y répondre.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="manip">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#E2A93B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_confiance.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_confiance.jpg" alt="La confiance tranquille" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#E2A93B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_confiance.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_confiance.jpg" alt="La confiance tranquille" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>La confiance tranquille</h4>
       <p>Arrêter d'avoir peur du regard des autres et te sentir à ta place.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="confiance">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#22406B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_lire.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_lire.jpg" alt="Lire les gens" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#22406B"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_lire.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_lire.jpg" alt="Lire les gens" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Lire les gens</h4>
       <p>Comprendre ce que les autres pensent et ressentent, même sans le dire.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="lire">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#5E7D5A"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_silence.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_silence.jpg" alt="Le pouvoir du silence" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#5E7D5A"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_silence.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_silence.jpg" alt="Le pouvoir du silence" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Le pouvoir du silence</h4>
       <p>Parler moins, observer plus, et gagner en impact.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="silence">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#8A2E36"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_codes.jpg" alt="" loading="lazy"></div><div class="couv"><img class="face" src="img/livre_codes.jpg" alt="Les codes invisibles de la société" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
+      <div class="cov"><div class="b3d "><div class="livre3d" style="--c:#8A2E36"><div class="dos"></div><div class="tranche"></div><div class="feuille f4"></div><div class="feuille f3"></div><div class="feuille f2"></div><div class="feuille f1"><img src="img/page_codes.jpg" alt="" loading="lazy"></div><div class="vole v1"></div><div class="vole v2"></div><div class="vole v3"></div><div class="vole v4"></div><div class="vole v5"></div><div class="vole v6"></div><div class="vole v7"></div><div class="couv"><img class="face" src="img/livre_codes.jpg" alt="Les codes invisibles de la société" loading="lazy"><div class="envers"></div></div></div><div class="ombre"></div></div></div>
       <h4>Les codes invisibles de la société</h4>
       <p>Les règles que personne n'explique, enfin dévoilées.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="codes">Acheter</button></div>
@@ -323,6 +353,21 @@ document.querySelectorAll('[data-achat]').forEach(b => b.addEventListener('click
   toast.textContent = "Le paiement ouvre très bientôt. Reviens dans quelques jours !";
   toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 3200);
 }));
+
+// Barre de progression et en-tête
+const bar=document.getElementById('progress'),hd=document.querySelector('header');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';hd.classList.toggle('scrolled',h.scrollTop>10)},{passive:true});
+// Apparition douce des blocs
+const rv=document.querySelectorAll('.titre,.livre,.vedette,.sem,.apercus img,.abo,.apropos,details,.hero>div:first-child');
+rv.forEach(e=>e.classList.add('reveal'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+rv.forEach(e=>io.observe(e));
+// Le livre s'ouvre et se feuillette quand il arrive à l'écran
+const vus=new WeakSet();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{const l=e.target;
+  if(e.isIntersecting&&e.intersectionRatio>.55&&!vus.has(l)){vus.add(l);setTimeout(()=>{l.classList.remove('feuillette');void l.offsetWidth;l.classList.add('feuillette')},250)}
+  if(!e.isIntersecting)vus.delete(l)}),{threshold:[0,.55]});
+document.querySelectorAll('.livre3d').forEach(l=>{lo.observe(l);l.addEventListener('animationend',ev=>{if(ev.animationName==='couvOuvre')l.classList.remove('feuillette')})});
 </script>
 </body>
 </html>
