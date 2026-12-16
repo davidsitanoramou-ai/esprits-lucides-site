@@ -121,6 +121,23 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
   .livre .cov{max-width:230px;margin:0 auto;width:100%}
   .livre.bientot .cov{aspect-ratio:auto;min-height:130px;max-width:none}
 }
+
+/* livres 3D flottants */
+.b3d{perspective:1400px;display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+.livre3d{position:relative;width:min(78%,230px);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(-22deg) rotateX(3deg);animation:flotte 5.5s ease-in-out infinite}
+.livre3d img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),18px 22px 40px -14px rgba(43,36,33,.55)}
+.livre3d:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 55%,rgba(0,0,0,.05));z-index:2;pointer-events:none}
+.livre3d:after{content:"";position:absolute;top:2%;bottom:2%;right:-13px;width:14px;background:repeating-linear-gradient(90deg,#fffdf8 0 2px,#e6ddd0 2px 3px);transform:rotateY(68deg);transform-origin:left center;border-radius:0 3px 3px 0}
+.ombre{width:60%;height:16px;margin-top:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,36,33,.32),transparent);animation:ombre 5.5s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:rotateY(-22deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(-16deg) rotateX(3deg) translateY(-12px)}}
+@keyframes ombre{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
+.grille .livre:nth-child(2n) .livre3d,.grille .livre:nth-child(2n) .ombre{animation-delay:-1.8s}
+.grille .livre:nth-child(3n) .livre3d,.grille .livre:nth-child(3n) .ombre{animation-delay:-3.4s}
+.livre .cov{aspect-ratio:auto;background:none;overflow:visible;display:block;border-radius:0}
+.b3d.heros .livre3d{width:min(80%,300px)}
+@media (max-width:760px){.b3d.heros{order:-1}.b3d.heros .livre3d{width:170px}}
+.b3d.vede .livre3d{width:min(80%,280px)}
+@media (prefers-reduced-motion:reduce){.livre3d,.ombre{animation:none}}
 </style>
 </head>
 <body>
@@ -139,13 +156,13 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
     <p>Des guides pratiques, simples et concrets, pour penser clair, agir juste et ne plus subir les mêmes situations.</p>
     <div class="cta"><a class="btn" href="#guide">Découvrir le guide 21 jours</a><a class="btn ghost" href="#abonnement">Voir l'abonnement</a></div>
   </div>
-  <img class="book" src="img/couverture.jpg" alt="Couverture du guide Réveille l'esprit lucide qui dort en toi">
+  <div class="b3d heros"><div class="livre3d"><img src="img/livre_eveil.jpg" alt="Couverture du guide Réveille l'esprit lucide qui dort en toi" loading="lazy"></div><div class="ombre"></div></div>
 </div>
 
 <section id="guide"><div class="wrap">
   <div class="titre"><div class="kicker">Le guide phare</div><h2>21 jours pour <span class="accent">réveiller ton esprit lucide</span></h2><p>Pas un livre à lire d'une traite : un programme à vivre, un jour après l'autre.</p></div>
   <div class="vedette">
-    <img src="img/couverture.jpg" alt="Réveille l'esprit lucide qui dort en toi">
+    <div class="b3d vede"><div class="livre3d"><img src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"></div><div class="ombre"></div></div>
     <div>
       <span class="badge">Guide pratique · 21 jours · PDF</span>
       <h3>Réveille l'esprit lucide <span class="accent">qui dort en toi</span></h3>
@@ -176,49 +193,49 @@ footer .legal{border-top:1px solid #45403C;margin-top:28px;padding-top:20px;font
   <div class="titre"><div class="kicker">La bibliothèque</div><h2>Tous les guides <span class="accent">Esprits-Lucides</span></h2><p>De nouveaux livres et guides arrivent régulièrement.</p></div>
   <div class="grille">
     <div class="livre">
-      <div class="cov"><img src="img/couverture.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_eveil.jpg" alt="Réveille l'esprit lucide qui dort en toi" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Réveille l'esprit lucide qui dort en toi</h4>
       <p>Le programme de 21 jours pour penser clair et agir juste.</p>
       <div class="bas"><b>9,90 €</b><button class="btn petit" data-achat="guide21">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_fauxamis.jpg" alt="Les vrais amis, les faux amis" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_fauxamis.jpg" alt="Les vrais amis, les faux amis" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Les vrais amis, les faux amis</h4>
       <p>Reconnaître qui est vraiment de ton côté et protéger ce que tu confies.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="fauxamis">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_limites.jpg" alt="Dire non sans culpabiliser" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_limites.jpg" alt="Dire non sans culpabiliser" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Dire non sans culpabiliser</h4>
       <p>Poser tes limites avec calme et te faire respecter.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="limites">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_manip.jpg" alt="Ne plus te laisser manipuler" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_manip.jpg" alt="Ne plus te laisser manipuler" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Ne plus te laisser manipuler</h4>
       <p>Repérer la culpabilisation, le gaslighting et le chaud-froid, et y répondre.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="manip">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_confiance.jpg" alt="La confiance tranquille" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_confiance.jpg" alt="La confiance tranquille" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>La confiance tranquille</h4>
       <p>Arrêter d'avoir peur du regard des autres et te sentir à ta place.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="confiance">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_lire.jpg" alt="Lire les gens" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_lire.jpg" alt="Lire les gens" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Lire les gens</h4>
       <p>Comprendre ce que les autres pensent et ressentent, même sans le dire.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="lire">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_silence.jpg" alt="Le pouvoir du silence" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_silence.jpg" alt="Le pouvoir du silence" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Le pouvoir du silence</h4>
       <p>Parler moins, observer plus, et gagner en impact.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="silence">Acheter</button></div>
     </div>
     <div class="livre">
-      <div class="cov"><img src="img/cov_codes.jpg" alt="Les codes invisibles de la société" loading="lazy"></div>
+      <div class="cov"><div class="b3d "><div class="livre3d"><img src="img/livre_codes.jpg" alt="Les codes invisibles de la société" loading="lazy"></div><div class="ombre"></div></div></div>
       <h4>Les codes invisibles de la société</h4>
       <p>Les règles que personne n'explique, enfin dévoilées.</p>
       <div class="bas"><b>6,90 €</b><button class="btn petit" data-achat="codes">Acheter</button></div>
